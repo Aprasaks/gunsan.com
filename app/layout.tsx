@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     url: "/",
     title: SITE.title,
     description: SITE.description,
+    images: [{ url: SITE.logo, alt: `${SITE.name} 로고` }],
   },
   twitter: { card: "summary_large_image" },
   robots: {
@@ -46,12 +47,25 @@ export const metadata: Metadata = {
 // 사이트가 무엇인지 검색엔진·AI에 알려주는 구조화 정보
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: SITE.name,
-  alternateName: SITE.displayUrl,
-  url: SITE.url,
-  inLanguage: "ko-KR",
-  description: SITE.description,
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      name: SITE.name,
+      alternateName: SITE.displayUrl,
+      url: SITE.url,
+      inLanguage: "ko-KR",
+      description: SITE.description,
+      publisher: { "@id": `${SITE.url}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE.url}/#organization`,
+      name: SITE.name,
+      url: SITE.url,
+      logo: `${SITE.url}${SITE.logo}`,
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

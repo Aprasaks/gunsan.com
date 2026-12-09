@@ -7,6 +7,7 @@ export const SITE = {
   description:
     "군산 여행에 필요한 교통, 장소, 코스 정보를 직접 확인한 날짜와 출처를 붙여 정리합니다.",
   locale: "ko_KR",
+  logo: "/logo.png",
 } as const;
 
 // sitemap.xml에 들어갈 페이지 목록. 페이지를 만들면 여기에 추가한다.
