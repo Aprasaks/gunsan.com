@@ -10,7 +10,16 @@ export const SITE = {
   logo: "/logo.png",
 } as const;
 
-// sitemap.xml에 들어갈 페이지 목록. 페이지를 만들면 여기에 추가한다.
+// 헤더 메뉴. 순서가 곧 화면 순서.
+export const NAV = [
+  { href: "/places", label: "가볼 곳", desc: "근대 시내, 고군산군도, 호수·공원, 식당·카페, 숙박" },
+  { href: "/courses", label: "코스", desc: "반나절, 하루, 1박 2일. 직접 돌아본 순서대로" },
+  { href: "/guide", label: "여행 준비", desc: "가는 법, 버스·주차, 배편·물때" },
+  { href: "/this-month", label: "이번 달", desc: "축제, 꽃, 제철, 휴무" },
+  { href: "/videos", label: "영상", desc: "직접 찍은 군산 영상" },
+] as const;
+
+// sitemap.xml에 들어갈 페이지 목록. 내용이 채워진 페이지만 넣는다.
 export const PAGES: { path: string; updated: string }[] = [
-  { path: "/", updated: "2026-12-09" },
+  { path: "/", updated: "2026-12-10" },
 ];

@@ -1,9 +1,119 @@
-/* 디자인은 5단계에서 입힌다. 지금은 읽기 좋은 기본값만. */
-:root { color-scheme: light dark; }
+/* 군산닷컴 기본 스타일. 색은 로고에서 가져옴: 남색(건물·배), 주황(해), 파랑(바다). */
+:root {
+  --navy: #0b3566;
+  --orange: #f5a01a;
+  --blue: #1382c5;
+  --ink: #1b1d1f;
+  --mute: #5f656b;
+  --line: #e4e2dd;
+  --soft: #f6f4ef;
+  --bg: #ffffff;
+  --note: #fdf3e2;
+  --wrap: 1080px;
+}
+
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 16px;
   line-height: 1.7;
 }
-main { max-width: 720px; margin: 0 auto; padding: 48px 20px; }
+h1, h2, h3 { font-family: var(--font-serif), serif; line-height: 1.35; margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+.inner { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.muted { color: var(--mute); }
+.kicker { margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--blue); }
+
+/* 헤더 */
+.site-header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); }
+.site-header .inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 19px; color: var(--navy); }
+.nav-desktop { display: flex; gap: 28px; }
+.nav-desktop a { text-decoration: none; font-weight: 600; }
+.nav-desktop a:hover { color: var(--blue); }
+.nav-mobile { display: none; }
+.nav-mobile summary { list-style: none; cursor: pointer; padding: 10px 4px; }
+.nav-mobile summary::-webkit-details-marker { display: none; }
+.burger, .burger::before, .burger::after { display: block; width: 22px; height: 2.5px; background: var(--navy); border-radius: 2px; position: relative; }
+.burger::before, .burger::after { content: ""; position: absolute; left: 0; }
+.burger::before { top: -7px; }
+.burger::after { top: 7px; }
+.nav-mobile nav { position: absolute; left: 0; right: 0; top: 64px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0,0,0,.08); padding: 6px 20px 14px; }
+.nav-mobile nav a { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.nav-mobile nav a:last-child { border-bottom: 0; }
+.nav-mobile small { display: block; color: var(--mute); font-size: 13px; }
+@media (max-width: 760px) {
+  .nav-desktop { display: none; }
+  .nav-mobile { display: block; }
+  .inner { padding: 0 18px; }
+}
+
+/* 홈 섹션 */
+.sec { padding: 44px 0; }
+.sec.soft { background: var(--soft); }
+.sec h2 { font-size: 22px; margin-bottom: 14px; }
+.hero-quiz { padding: 56px 0 40px; }
+.hero-quiz h1 { font-size: 40px; color: var(--navy); }
+@media (max-width: 760px) { .hero-quiz { padding: 36px 0 28px; } .hero-quiz h1 { font-size: 28px; } .sec { padding: 32px 0; } }
+
+/* 퀴즈 */
+.chips { list-style: none; margin: 20px 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: 15px; background: #fff; color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.chip:hover { border-color: var(--navy); }
+.chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.chip.on::before { content: "✓ "; }
+.meter { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.meter div { height: 100%; background: var(--orange); transition: width .25s; }
+.quiz-result { margin: 12px 0 0; padding: 12px 16px; background: var(--note); border-left: 4px solid var(--orange); border-radius: 6px; }
+.quiz-result a { color: var(--navy); font-weight: 700; }
+
+/* 가이드북 목록 */
+.guide-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.guide-cols h2 { font-size: 18px; padding-bottom: 8px; border-bottom: 2px solid var(--navy); color: var(--navy); margin-bottom: 8px; }
+.guide-cols h2 a { text-decoration: none; }
+.guide-cols ul { margin: 0; padding: 0; list-style: none; }
+.guide-cols li a { display: block; padding: 7px 0; text-decoration: none; border-bottom: 1px solid var(--line); }
+.guide-cols li a:hover { color: var(--blue); }
+@media (max-width: 760px) { .guide-cols { grid-template-columns: 1fr; gap: 24px; } }
+
+/* 카드·기록 */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; text-decoration: none; }
+.card span { display: block; color: var(--mute); font-size: 14px; }
+.card small { color: var(--blue); font-weight: 600; }
+@media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+.checks { list-style: none; margin: 0; padding: 0; }
+.checks li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.checks time { color: var(--mute); white-space: nowrap; }
+
+/* 운영자·알림 */
+.about-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .about-row { grid-template-columns: 1fr; } }
+.author { display: flex; gap: 14px; align-items: center; background: var(--soft); border-radius: 12px; padding: 18px; }
+.author p { margin: 2px 0 0; font-size: 14px; }
+.face { width: 56px; height: 56px; border-radius: 50%; background: #d9dde0; flex: none; }
+.subscribe { background: var(--navy); color: #fff; border-radius: 12px; padding: 18px 20px; display: flex; align-items: center; }
+.subscribe p { margin: 2px 0 0; font-size: 14px; opacity: .85; }
+
+/* 메뉴 페이지 */
+.page { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
+.page h1 { font-size: 32px; color: var(--navy); }
+.page .lead { color: var(--mute); margin: 6px 0 24px; }
+.empty { background: var(--soft); border-radius: 10px; padding: 20px; }
+.empty p { margin: 0 0 10px; }
+
+/* 푸터 */
+.site-footer { background: #0d2440; color: #c9d3df; padding: 40px 0 28px; margin-top: 24px; font-size: 14px; }
+.site-footer a { text-decoration: none; color: #fff; }
+.footer-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.footer-cols p { margin: 4px 0 0; }
+.footer-note { border-top: 1px solid #2a4363; margin-top: 28px; padding-top: 16px; }
+.footer-note p { margin: 0 0 6px; }
+.footer-note b { color: #fff; }
+.copy { opacity: .7; }
+@media (max-width: 760px) { .footer-cols { grid-template-columns: 1fr 1fr; } }

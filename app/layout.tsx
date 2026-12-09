@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
+import { Noto_Serif_KR } from "next/font/google";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 import { SITE } from "@/lib/site";
 import "./globals.css";
+
+// 제목용 명조. 한글 글꼴은 커서 미리 불러오지 않는다.
+const serif = Noto_Serif_KR({
+  weight: ["600", "700"],
+  preload: false,
+  display: "swap",
+  variable: "--font-serif",
+});
 
 const env = process.env;
 
@@ -70,13 +82,15 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko">
+    <html lang="ko" className={serif.variable}>
       <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );
