@@ -33,12 +33,6 @@ export default function SiteFooter() {
           </span>
         </p>
 
-        <p className="footer-credit">
-          첫 화면 지형: Copernicus WorldDEM-30 © DLR e.V. 2010-2014, © Airbus
-          Defence and Space GmbH 2014-2018, provided under COPERNICUS by the
-          European Union and ESA
-        </p>
-
         <div className="footer-row footer-bottom">
           <p>
             © 2026 {SITE.name} ({SITE.displayUrl}) · 글·사진·영상의 저작권은{" "}
