@@ -43,3 +43,6 @@ export const SOCIAL: { label: string; url: string }[] = [
 export const PAGES: { path: string; updated: string }[] = [
   { path: "/", updated: "2026-12-10" },
 ];
+
+// 사이트 마지막 업데이트 날짜 (푸터에 표시)
+export const LAST_UPDATED = PAGES.map((p) => p.updated).sort().at(-1)!;
