@@ -65,6 +65,14 @@ img { max-width: 100%; height: auto; }
 .hero-quiz h1 { font-size: 40px; color: var(--navy); }
 @media (max-width: 760px) { .hero-quiz { padding: 36px 0 28px; } .hero-quiz h1 { font-size: 28px; } .sec { padding: 32px 0; } }
 
+/* 첫 화면: 왼쪽 퀴즈, 오른쪽 3D 지형 (모바일은 지형이 위) */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px; align-items: center; }
+.hero-map { margin: 0; }
+.hero-video, .hero-still { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.hero-still { display: none; }
+@media (prefers-reduced-motion: reduce) { .hero-video { display: none; } .hero-still { display: block; } }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 8px; } .hero-map { order: -1; margin: -8px -10px 0; } }
+
 /* 퀴즈 */
 .chips { list-style: none; margin: 20px 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { font: inherit; font-size: 15px; background: #fff; color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
@@ -121,6 +129,7 @@ img { max-width: 100%; height: auto; }
 .footer-meta a:hover, .social a:hover { color: var(--blue); }
 .footer-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 0; line-height: 1.6; }
 .footer-meta a { white-space: nowrap; font-weight: 600; }
+.footer-credit { margin: 8px 0 0; font-size: 11.5px; opacity: .75; }
 .footer-bottom { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; }
 .footer-bottom p { margin: 0; }
 .social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }

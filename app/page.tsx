@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HeroMap from "@/components/HeroMap";
 import KnowQuiz from "@/components/KnowQuiz";
 import { isOpen } from "@/lib/site";
 import {
@@ -16,10 +17,13 @@ export default function Home() {
     <main>
       {/* 1. 훅: 군산, 얼마나 알고 계세요? */}
       <section className="sec hero-quiz">
-        <div className="inner">
-          <p className="kicker">군산 테스트</p>
-          <h1>군산, 얼마나 알고 계세요?</h1>
-          <KnowQuiz places={QUIZ_PLACES} placesOpen={isOpen("/places")} />
+        <div className="inner hero-grid">
+          <div className="hero-text">
+            <p className="kicker">군산 테스트</p>
+            <h1>군산, 얼마나 알고 계세요?</h1>
+            <KnowQuiz places={QUIZ_PLACES} placesOpen={isOpen("/places")} />
+          </div>
+          <HeroMap />
         </div>
       </section>
 
