@@ -1,8 +1,15 @@
 import Link from "next/link";
 import KnowQuiz from "@/components/KnowQuiz";
-import { GUIDE_COLUMNS, QUIZ_PLACES, RECENT_CHECKS, THIS_MONTH } from "@/lib/home";
+import { isOpen } from "@/lib/site";
+import {
+  GUIDE_COLUMNS,
+  QUIZ_PLACES,
+  RECENT_CHECKS,
+  THIS_MONTH,
+} from "@/lib/home";
 
 const month = 12;
+const openColumns = GUIDE_COLUMNS.filter((col) => isOpen(col.href));
 
 export default function Home() {
   return (
@@ -12,29 +19,31 @@ export default function Home() {
         <div className="inner">
           <p className="kicker">군산 테스트</p>
           <h1>군산, 얼마나 알고 계세요?</h1>
-          <KnowQuiz places={QUIZ_PLACES} />
+          <KnowQuiz places={QUIZ_PLACES} placesOpen={isOpen("/places")} />
         </div>
       </section>
 
       {/* 2. 바로 찾기: 가이드북 목록 */}
-      <section className="sec">
-        <div className="inner guide-cols">
-          {GUIDE_COLUMNS.map((col) => (
-            <div key={col.title}>
-              <h2>
-                <Link href={col.href}>{col.title}</Link>
-              </h2>
-              <ul>
-                {col.items.map((it) => (
-                  <li key={it}>
-                    <Link href={col.href}>{it}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
+      {openColumns.length > 0 && (
+        <section className="sec">
+          <div className="inner guide-cols">
+            {openColumns.map((col) => (
+              <div key={col.title}>
+                <h2>
+                  <Link href={col.href}>{col.title}</Link>
+                </h2>
+                <ul>
+                  {col.items.map((it) => (
+                    <li key={it}>
+                      <Link href={col.href}>{it}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 3. 이번 달 */}
       <section className="sec soft">
@@ -52,7 +61,9 @@ export default function Home() {
               ))}
             </div>
           ) : (
-            <p className="muted">{month}월 정보는 공식 공지와 현장 확인을 마치는 대로 올려요.</p>
+            <p className="muted">
+              {month}월 정보는 공식 공지와 현장 확인을 마치는 대로 올려요.
+            </p>
           )}
         </div>
       </section>
@@ -71,7 +82,9 @@ export default function Home() {
               ))}
             </ul>
           ) : (
-            <p className="muted">아직 기록이 없어요. 첫 현장 확인부터 날짜와 함께 여기에 쌓여요.</p>
+            <p className="muted">
+              아직 기록이 없어요. 첫 현장 확인부터 날짜와 함께 여기에 쌓여요.
+            </p>
           )}
         </div>
       </section>
@@ -83,7 +96,9 @@ export default function Home() {
             <div className="face" aria-hidden="true" />
             <div>
               <b>군산을 직접 걸어 다니며 씁니다</b>
-              <p className="muted">사진과 영상은 모두 직접 찍어요. — 군산닷컴 운영자</p>
+              <p className="muted">
+                사진과 영상은 모두 직접 찍어요. — 군산닷컴 운영자
+              </p>
             </div>
           </div>
           <div className="subscribe">

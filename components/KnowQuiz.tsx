@@ -5,7 +5,7 @@ import { useState } from "react";
 
 // "군산, 얼마나 알고 계세요?" 퀴즈.
 // 장소 이름은 서버 렌더링 때 HTML에 그대로 들어가므로 JS 없이도 읽힌다. 누르는 기능만 브라우저에서 동작.
-export default function KnowQuiz({ places }: { places: string[] }) {
+export default function KnowQuiz({ places, placesOpen }: { places: string[]; placesOpen: boolean }) {
   const [picked, setPicked] = useState<string[]>([]);
   const toggle = (p: string) =>
     setPicked((cur) => (cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p]));
@@ -16,8 +16,13 @@ export default function KnowQuiz({ places }: { places: string[] }) {
   if (n === 1 && picked[0] === "초원사진관") {
     message = (
       <>
-        <b>초원사진관만 보고 가기엔 아까워요.</b> 근대 시내에는 더 많은 곳이 있어요.{" "}
-        <Link href="/places">가볼 곳 보기 →</Link>
+        <b>초원사진관만 보고 가기엔 아까워요.</b> 근대 시내에는 더 많은 곳이 있어요.
+        {placesOpen && (
+          <>
+            {" "}
+            <Link href="/places">가볼 곳 보기 →</Link>
+          </>
+        )}
       </>
     );
   } else if (n > 0 && n <= 3) {

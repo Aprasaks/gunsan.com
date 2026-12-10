@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NAV, SITE } from "@/lib/site";
+import { NAV, SITE, SOCIAL } from "@/lib/site";
 
 export default function SiteFooter() {
   return (
@@ -15,6 +15,17 @@ export default function SiteFooter() {
             </div>
           ))}
         </div>
+        {SOCIAL.some((s) => s.url) && (
+          <ul className="social">
+            {SOCIAL.filter((s) => s.url).map((s) => (
+              <li key={s.label}>
+                <a href={s.url} rel="me noopener" target="_blank">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="footer-note">
           <p>
             <b>확인 원칙.</b> 모든 정보는 직접 가 보거나 공식 공지로 확인하고, 확인한

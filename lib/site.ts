@@ -10,14 +10,34 @@ export const SITE = {
   logo: "/logo.png",
 } as const;
 
-// 헤더 메뉴. 순서가 곧 화면 순서.
-export const NAV = [
-  { href: "/places", label: "가볼 곳", desc: "근대 시내, 고군산군도, 호수·공원, 식당·카페, 숙박" },
-  { href: "/courses", label: "코스", desc: "반나절, 하루, 1박 2일. 직접 돌아본 순서대로" },
-  { href: "/guide", label: "여행 준비", desc: "가는 법, 버스·주차, 배편·물때" },
-  { href: "/this-month", label: "이번 달", desc: "축제, 꽃, 제철, 휴무" },
-  { href: "/videos", label: "영상", desc: "직접 찍은 군산 영상" },
+// 군산.com 도메인을 붙이고 정식으로 여는 날 Vercel 환경변수 LAUNCHED=1을 넣는다.
+// 그 전(확인용 주소)에는 구조를 보려고 모든 메뉴를 보여준다.
+export const LAUNCHED = process.env.LAUNCHED === "1";
+
+// 메뉴 전체. 순서가 곧 화면 순서. 자리(주소)는 지금 고정하고,
+// 내용이 채워진 메뉴만 on: true로 켠다. 꺼진 메뉴는 주소만 살아 있고 헤더·푸터·홈에 안 보인다.
+export const ALL_NAV = [
+  { href: "/places", label: "가볼 곳", desc: "근대 시내, 고군산군도, 호수·공원", on: false },
+  { href: "/eat", label: "먹고 쉬기", desc: "식당, 카페, 숙박. 직접 가 본 곳만", on: false },
+  { href: "/courses", label: "코스", desc: "반나절, 하루, 1박 2일. 직접 돌아본 순서대로", on: false },
+  { href: "/guide", label: "여행 준비", desc: "가는 법, 버스·주차, 배편·물때", on: false },
+  { href: "/this-month", label: "이번 달", desc: "축제, 꽃, 제철, 휴무", on: false },
 ] as const;
+
+export type NavHref = (typeof ALL_NAV)[number]["href"];
+
+// 화면에 보이는 메뉴
+export const NAV = ALL_NAV.filter((n) => n.on || !LAUNCHED);
+export const isOpen = (href: string) => NAV.some((n) => n.href === href);
+
+// 채널 링크. 계정을 만들면 url을 채운다. 비어 있으면 푸터에 안 나온다.
+export const SOCIAL: { label: string; url: string }[] = [
+  { label: "유튜브", url: "" },
+  { label: "인스타그램", url: "" },
+  { label: "스레드", url: "" },
+  { label: "네이버 블로그", url: "" },
+  { label: "네이버 카페", url: "" },
+];
 
 // sitemap.xml에 들어갈 페이지 목록. 내용이 채워진 페이지만 넣는다.
 export const PAGES: { path: string; updated: string }[] = [
