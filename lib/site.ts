@@ -20,8 +20,8 @@ export const LAUNCHED = process.env.LAUNCHED === "1";
 // 내용이 채워진 메뉴만 on: true로 켠다. 꺼진 메뉴는 주소만 살아 있고 헤더·푸터·홈에 안 보인다.
 export const ALL_NAV = [
   { href: "/places", label: "가볼 곳", desc: "근대 시내, 고군산군도, 호수·공원", on: false },
-  { href: "/eat", label: "먹고 쉬기", desc: "식당, 카페, 숙박. 직접 가 본 곳만", on: false },
-  { href: "/courses", label: "코스", desc: "반나절, 하루, 1박 2일. 직접 돌아본 순서대로", on: false },
+  { href: "/eat", label: "먹고 쉬기", desc: "식당, 카페, 숙박", on: false },
+  { href: "/courses", label: "코스", desc: "반나절, 하루, 1박 2일", on: false },
   { href: "/guide", label: "여행 준비", desc: "가는 법, 버스·주차, 배편·물때", on: false },
   { href: "/this-month", label: "이번 달", desc: "축제, 꽃, 제철, 휴무", on: false },
 ] as const;
