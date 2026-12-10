@@ -61,8 +61,12 @@ export default function SiteFooter() {
           <div>
             <b>정보가 틀렸나요?</b>
             <p>
-              바뀐 시간·요금을 알려주시면 확인 후 고쳐요. 제보 창구는 준비
-              중이에요.
+              바뀐 시간·요금을 알려주시면 확인 후 고쳐요.{" "}
+              <a
+                href={`mailto:${SITE.email}?subject=${encodeURIComponent("[정보 정정] ")}`}
+              >
+                {SITE.email}
+              </a>
             </p>
           </div>
         </div>

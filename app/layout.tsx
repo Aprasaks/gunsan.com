@@ -76,6 +76,7 @@ const jsonLd = {
       name: SITE.name,
       url: SITE.url,
       logo: `${SITE.url}${SITE.logo}`,
+      email: SITE.email,
     },
   ],
 };

@@ -8,6 +8,8 @@ export const SITE = {
     "군산 여행에 필요한 교통, 장소, 코스 정보를 직접 확인한 날짜와 출처를 붙여 정리합니다.",
   locale: "ko_KR",
   logo: "/logo.png",
+  // 운영 메일 (네이버 단체회원 계정). 정정 제보·문의를 여기로 받는다.
+  email: "gunsan-com@naver.com",
 } as const;
 
 // 군산.com 도메인을 붙이고 정식으로 여는 날 Vercel 환경변수 LAUNCHED=1을 넣는다.
