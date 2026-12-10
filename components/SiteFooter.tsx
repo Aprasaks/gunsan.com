@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LAST_UPDATED, NAV, SITE, SOCIAL } from "@/lib/site";
+import { LAST_UPDATED, SITE, SOCIAL } from "@/lib/site";
 
 const channels = SOCIAL.filter((s) => s.url);
 
@@ -14,15 +14,6 @@ export default function SiteFooter() {
             <b>{SITE.name}</b>
             <span>직접 확인한 군산 여행 정보</span>
           </Link>
-          {NAV.length > 0 && (
-            <nav className="footer-nav" aria-label="푸터 메뉴">
-              {NAV.map((n) => (
-                <Link key={n.href} href={n.href}>
-                  {n.label}
-                </Link>
-              ))}
-            </nav>
-          )}
         </div>
 
         <p className="footer-meta">

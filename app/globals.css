@@ -118,9 +118,7 @@ img { max-width: 100%; height: auto; }
 .footer-brand { display: flex; align-items: center; gap: 8px; }
 .footer-brand b { color: var(--navy); font-size: 15px; }
 .footer-brand span { color: var(--mute); }
-.footer-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.footer-nav a { font-weight: 600; }
-.footer-nav a:hover, .footer-meta a:hover, .social a:hover { color: var(--blue); }
+.footer-meta a:hover, .social a:hover { color: var(--blue); }
 .footer-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 0; line-height: 1.6; }
 .footer-meta a { white-space: nowrap; font-weight: 600; }
 .footer-bottom { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; }
