@@ -97,7 +97,7 @@ export default function Home() {
             <div>
               <b>군산을 직접 걸어 다니며 씁니다</b>
               <p className="muted">
-                사진과 영상은 모두 직접 찍어요. — 군산닷컴 운영자
+                사진과 영상도 모두 제가 찍어요. — 군산닷컴 운영자
               </p>
             </div>
           </div>
